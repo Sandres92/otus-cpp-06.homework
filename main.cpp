@@ -41,16 +41,24 @@ int main()
     std::cout << "matrix2 = " << test2 << " , " << test22 << "\n";
 
     otus::Matrix2Proxy<int, -1> mProxy;
+    std::cout << "matrix.size() = " << matrix.size() << "\n";
+
     int testProxy = mProxy[1][2];
     std::cout << "testProxy = " << testProxy << "\n";
 
+    //==================================================
+    std::cout << "==================================================" << "\n";
     otus::Matrix<int, -1> m;
-    int test_test = m[1][1];
-    std::cout << "test_test = " << test_test << "\n";
+    std::cout << "matrix.size() 1 = " << m.size() << "\n";
 
-    m[2][2] = 5;
-    int test_test_2_2 = m[2][2];
-    std::cout << "test_test_2_2 = " << test_test_2_2 << "\n";
+    auto test_test = m[1][1];
+    std::cout << "test_test = " << test_test << "\n";
+    std::cout << "matrix.size() = " << m.size() << "\n";
+
+    m[1][1] = 4;
+    std::cout << "test_test 4 = " << test_test << "\n";
+    std::cout << "matrix.size() 4 = " << m.size() << "\n";
+    std::cout << "matrix.size() 4 = " << m[1][1] << "\n";
 
     return 0;
 }
