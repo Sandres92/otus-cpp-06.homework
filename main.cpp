@@ -32,19 +32,13 @@ int main()
     }
     std::cout << "matrix = " << test << "\n";
 
-    otus::Matrix2<int, -1> matrix;
-    matrix.Set(-1, -1, 5);
-
-    int test2 = matrix.Get(1, 1);
-    int test22 = matrix.Get(-1, -1);
-
-    std::cout << "matrix2 = " << test2 << " , " << test22 << "\n";
-
-    otus::Matrix2Proxy<int, -1> mProxy;
-    std::cout << "matrix.size() = " << matrix.size() << "\n";
-
-    int testProxy = mProxy[1][2];
-    std::cout << "testProxy = " << testProxy << "\n";
+    // for (const auto &row : cells)
+    //{
+    //     int x;
+    //     int y;
+    //     int v;
+    //     std::tie(x, y, v) = row;
+    // }
 
     //==================================================
     std::cout << "==================================================" << "\n";
@@ -59,6 +53,10 @@ int main()
     std::cout << "test_test 4 = " << test_test << "\n";
     std::cout << "matrix.size() 4 = " << m.size() << "\n";
     std::cout << "matrix.size() 4 = " << m[1][1] << "\n";
+
+    // for (const auto &row : m)
+    //{
+    // }
 
     return 0;
 }
