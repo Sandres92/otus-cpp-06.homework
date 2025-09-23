@@ -54,9 +54,15 @@ int main()
     std::cout << "matrix.size() 4 = " << m.size() << "\n";
     std::cout << "matrix.size() 4 = " << m[1][1] << "\n";
 
-    // for (const auto &row : m)
-    //{
-    // }
+    int countA = 0;
+
+    for (auto c : m)
+    {
+        (void)c;
+
+        ++countA;
+        std::cout << " " << countA << "\n";
+    }
 
     return 0;
 }
