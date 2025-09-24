@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['get_0',['get',['../classotus_1_1Matrix2.html#a25c01d06ba38ffbb7867cd147153b8a9',1,'otus::Matrix2::Get(int i, int j) const'],['../classotus_1_1Matrix2.html#a4d64eb0f6535cfccfcfb6ce6cc127855',1,'otus::Matrix2::Get(int i, int j)']]]
+  ['end_0',['end',['../classotus_1_1Matrix.html#ab477dc30f14b49f24364d90ce00d8e0a',1,'otus::Matrix']]],
+  ['example_1',['Example',['../main_8cpp.html#af8c3a4ef687905c1e2d5322f7e111414',1,'main.cpp']]]
 ];

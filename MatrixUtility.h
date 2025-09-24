@@ -5,6 +5,10 @@
 
 namespace otus
 {
+    /**
+     * @brief Hash struct for std::unordered_map
+     *
+     */
     struct PairHash
     {
         template <class T1, class T2>

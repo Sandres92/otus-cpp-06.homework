@@ -18,6 +18,12 @@ namespace otus
     template <typename T, typename It>
     class MatrixIterator;
 
+    /**
+     * @brief Infinity Matrix
+     *
+     * Infinity Matrix class of type dato of T and default value t
+     *
+     */
     template <typename T, T t>
     class Matrix
     {
@@ -36,30 +42,94 @@ namespace otus
         class MatrixIterator<T, decltype(cells.end())>;
 
     public:
+        /**
+         * @brief Take the number not dafault values
+         *
+         * @return not dafault values
+         *
+         */
         size_t size() const noexcept
         {
             return cells.size();
         }
 
-        const MatrixRowProxy<T, t> operator[](Index_t i) const
-        {
-            return MatrixRowProxy<T, t>(&cells, defaultValue, i);
-        }
-
+        /**
+         * @brief Proxy function fo access to Matrix data via m[][] format
+         *
+         * @param <in> Index_t i is row matrix
+         * @param <in> canvasView. Class for drawing
+         *
+         * @return Proxy calass for [][] mecanic
+         *
+         */
         MatrixRowProxy<T, t> operator[](Index_t i)
         {
-            return MatrixRowProxy<T, t>(&cells, defaultValue, i);
+            return MatrixRowProxy<T, t>(&cells, &defaultValue, i);
         }
 
+        /**
+         * @brief Proxy function fo access to Matrix data via m[][] format. Const version
+         *
+         * @param <in> Index_t i is row matrix
+         * @param <in> canvasView. Class for drawing
+         *
+         * @return Proxy calass for [][] mecanic
+         *
+         */
+        const MatrixRowProxy<T, t> operator[](Index_t i) const
+        {
+            return MatrixRowProxy<T, t>(&cells, &defaultValue, i);
+        }
+
+        /**
+         * @brief Iterator of matrix
+         *
+         *
+         * @return iterator on begin
+         *
+         */
         MatrixIterator<T, decltype(cells.begin())> begin() noexcept
         {
             MatrixIterator<T, decltype(cells.begin())> it(cells.begin());
             return it;
         }
 
+        /**
+         * @brief Iterator of matrix
+         *
+         *
+         * @return iterator on end
+         *
+         */
         MatrixIterator<T, decltype(cells.begin())> end() noexcept
         {
             MatrixIterator<T, decltype(cells.begin())> it(cells.end());
+            return it;
+        }
+
+        /**
+         * @brief Const Iterator of matrix
+         *
+         *
+         * @return iterator on cbegin
+         *
+         */
+        MatrixIterator<T, decltype(cells.cbegin())> cbegin() noexcept
+        {
+            MatrixIterator<T, decltype(cells.cbegin())> it(cells.cbegin());
+            return it;
+        }
+
+        /**
+         * @brief Const Iterator of matrix
+         *
+         *
+         * @return iterator on cend
+         *
+         */
+        MatrixIterator<T, decltype(cells.cbegin())> cend() noexcept
+        {
+            MatrixIterator<T, decltype(cells.cbegin())> it(cells.cend());
             return it;
         }
     };

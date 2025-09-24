@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['rowmatrix_0',['RowMatrix',['../classotus_1_1Matrix2Proxy_1_1RowMatrix.html#a4294ae8c4a3e5c08a5bba8964ec9395b',1,'otus::Matrix2Proxy::RowMatrix']]]
+  ['size_0',['size',['../classotus_1_1Matrix.html#a6207b203e2f40afeb1f91a99a6e51c34',1,'otus::Matrix']]]
 ];

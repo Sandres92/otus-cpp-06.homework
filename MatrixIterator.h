@@ -60,13 +60,5 @@ namespace otus
                 curr->first.second,
                 curr->second);
         }
-
-        auto operator->() const
-        {
-            return std::make_shared<std::tuple<Index_t, Index_t, T>>(
-                curr->first.first,
-                curr->first.second,
-                curr->second);
-        }
     };
 }
