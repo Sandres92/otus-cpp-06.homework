@@ -7,6 +7,7 @@
 #include "MatrixUtility.h"
 #include "MatrixCellProxy.h"
 #include "MatrixRowProxy.h"
+#include "MatrixIterator.h"
 
 namespace otus
 {
@@ -14,17 +15,21 @@ namespace otus
     class MatrixRowProxy;
     template <typename T, T t>
     class MatrixCellProxy;
+    template <typename T, typename It>
+    class MatrixIterator;
 
     template <typename T, T t>
     class Matrix
     {
-    public:
-        class MatrixRowProxy<T, t>;
-        class MatrixCellProxy<T, t>;
-
     private:
         std::unordered_map<IndexMatrix, T, otus::PairHash> cells;
         T defaultValue = t;
+
+    public:
+        class MatrixRowProxy<T, t>;
+        class MatrixCellProxy<T, t>;
+        class MatrixIterator<T, decltype(cells.begin())>;
+        class MatrixIterator<T, decltype(cells.end())>;
 
     public:
         size_t size() const noexcept
@@ -42,79 +47,15 @@ namespace otus
             return MatrixRowProxy<T, t>(&cells, defaultValue, i);
         }
 
-        template <typename It>
-        class Iterator
+        MatrixIterator<T, decltype(cells.begin())> begin() noexcept
         {
-        private:
-            It curr;
-
-        public:
-            Iterator() : curr(nullptr) {}
-
-            Iterator(It it) : curr(it) {}
-
-            ~Iterator() = default;
-
-            bool operator==(Iterator &it) const { return (curr == it.curr); }
-
-            bool operator!=(Iterator &it) const { return (curr != it.curr); }
-
-            Iterator &operator++()
-            {
-                ++(this->curr);
-                return *this;
-            }
-
-            Iterator operator++(int)
-            {
-                Iterator temp = *this;
-                this->operator++();
-                return temp;
-            }
-
-            Iterator &operator+(int n)
-            {
-                for (int i = 0; i < n; i++)
-                {
-                    ++(*this);
-                }
-                return *this;
-            }
-
-            // std::tuple<Index_t, Index_t, T> *operator->()
-            //{
-            //     return std::tuple<Index_t, Index_t, T>(
-            //         curr->first.first,
-            //         curr->first.second,
-            //         curr->second);
-            // }
-
-            auto operator*() const
-            {
-                return std::tuple<Index_t, Index_t, T>(
-                    curr->first.first,
-                    curr->first.second,
-                    curr->second);
-            }
-
-            auto operator->() const
-            {
-                return std::make_shared<std::tuple<Index_t, Index_t, T>>(
-                    curr->first.first,
-                    curr->first.second,
-                    curr->second);
-            }
-        };
-
-        Iterator<decltype(cells.begin())> begin() noexcept
-        {
-            Iterator<decltype(cells.begin())> it(cells.begin());
+            MatrixIterator<T, decltype(cells.begin())> it(cells.begin());
             return it;
         }
 
-        Iterator<decltype(cells.end())> end() noexcept
+        MatrixIterator<T, decltype(cells.end())> end() noexcept
         {
-            Iterator<decltype(cells.end())> it(cells.end());
+            MatrixIterator<T, decltype(cells.end())> it(cells.end());
             return it;
         }
     };

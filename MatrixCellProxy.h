@@ -40,8 +40,6 @@ namespace otus
 
         operator T() const
         {
-            // std::cout << "Here 2 " << "\n";
-
             auto it = (*cells).find(std::make_pair(indexI, indexJ));
             if (it != (*cells).end())
             {
@@ -55,8 +53,6 @@ namespace otus
 
         operator T()
         {
-            // std::cout << "Here 3 " << "\n";
-
             auto it = (*cells).find(std::make_pair(indexI, indexJ));
             if (it != (*cells).end())
             {
