@@ -19,9 +19,9 @@ namespace otus
 
         ~MatrixIterator() = default;
 
-        bool operator==(MatrixIterator &it) const { return (curr == it.curr); }
+        bool operator==(const MatrixIterator &it) const { return (curr == it.curr); }
 
-        bool operator!=(MatrixIterator &it) const { return (curr != it.curr); }
+        bool operator!=(const MatrixIterator &it) const { return (curr != it.curr); }
 
         MatrixIterator &operator++()
         {

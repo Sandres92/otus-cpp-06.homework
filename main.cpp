@@ -1,68 +1,88 @@
 #include <iostream>
+#include <cassert>
+
 #include "Matrix.h"
-#include "Matrix2.h"
-#include "Matrix2Proxy.h"
 
 using namespace std;
 
-namespace otus
+#define SIZE_MATRIX 9
+
+/**
+ * @brief Example function
+ *
+ * Execution of all Example function of homework
+ *
+ */
+void Example()
 {
-    struct pair_hash3
+    // бесконечная матрица int заполнена значениями -1
+    otus::Matrix<int, -1> matrix;
+    assert(matrix.size() == 0); // все ячейки свободны
+    auto a = matrix[0][0];
+    assert(a == -1);
+    assert(matrix.size() == 0);
+    matrix[100][100] = 314;
+    assert(matrix[100][100] == 314);
+    assert(matrix.size() == 1);
+    // выведется одна строка
+    // 100100314
+    for (auto c : matrix)
     {
-        template <class T1, class T2>
-        std::size_t operator()(const std::pair<T1, T2> &pair) const
-        {
-            return std::hash<T1>()(pair.first) ^ std::hash<T2>()(pair.second);
-        }
-    };
+        int x;
+        int y;
+        int v;
+        std::tie(x, y, v) = c;
+        std::cout << x << y << v << std::endl;
+    }
 }
 
+/**
+ * @brief Homework function
+ *
+ * Execution of Homework tasks
+ *
+ */
+void Homework()
+{
+    otus::Matrix<int, 0> matrix;
+    for (int i = 0; i != (SIZE_MATRIX + 1); ++i)
+    {
+        matrix[i][i] = i;
+        matrix[i][SIZE_MATRIX - i] = i;
+    }
+
+    for (int i = 1; i != SIZE_MATRIX; ++i)
+    {
+        for (int j = 1; j != SIZE_MATRIX; ++j)
+        {
+            std::cout << matrix[i][j] << " ";
+        }
+        std::cout << "\n";
+    }
+    std::cout << matrix.size() << "\n";
+    for (auto c : matrix)
+    {
+        int x;
+        int y;
+        int v;
+        std::tie(x, y, v) = c;
+        std::cout << "value = " << v << " position (" << x << "," << y << ")" << std::endl;
+    }
+}
+
+/**
+ * @brief Entry point
+ *
+ * Execution of the program
+ * starts here.
+ *
+ * @return Program exit status
+ */
 int main()
 {
-    std::unordered_map<std::pair<int, int>, int, otus::pair_hash3> cells;
-
-    cells[std::make_pair(1, 1)] = 4;
-
-    int test = cells[std::make_pair(1, 1)];
-
-    auto it = cells.find(std::make_pair(1, 1));
-    if (it != cells.end())
-    {
-        test = it->second;
-    }
-    std::cout << "matrix = " << test << "\n";
-
-    // for (const auto &row : cells)
-    //{
-    //     int x;
-    //     int y;
-    //     int v;
-    //     std::tie(x, y, v) = row;
-    // }
-
-    //==================================================
-    std::cout << "==================================================" << "\n";
-    otus::Matrix<int, -1> m;
-    std::cout << "matrix.size() 1 = " << m.size() << "\n";
-
-    auto test_test = m[1][1];
-    std::cout << "test_test = " << test_test << "\n";
-    std::cout << "matrix.size() = " << m.size() << "\n";
-
-    m[1][1] = 4;
-    std::cout << "test_test 4 = " << test_test << "\n";
-    std::cout << "matrix.size() 4 = " << m.size() << "\n";
-    std::cout << "matrix.size() 4 = " << m[1][1] << "\n";
-
-    int countA = 0;
-
-    for (auto c : m)
-    {
-        (void)c;
-
-        ++countA;
-        std::cout << " " << countA << "\n";
-    }
+    Example();
+    std::cout << "\n";
+    Homework();
 
     return 0;
 }

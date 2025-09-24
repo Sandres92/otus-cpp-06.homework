@@ -23,8 +23,11 @@ namespace otus
 
         MatrixCellProxy &operator=(const T &newValue)
         {
-            // std::cout << "Here 1 " << "\n";
-            (*cells)[std::make_pair(indexI, indexJ)] = newValue;
+            if (newValue != defaultValue)
+            {
+                // std::cout << "Here 1 " << "\n";
+                (*cells)[std::make_pair(indexI, indexJ)] = newValue;
+            }
             return *this;
         }
 

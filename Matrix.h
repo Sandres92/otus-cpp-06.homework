@@ -21,6 +21,10 @@ namespace otus
     template <typename T, T t>
     class Matrix
     {
+        // static_assert(std::is_copy_constructible_v<T>, "Matrix value type must be copy constructible");
+        // static_assert(std::is_move_constructible_v<T>, "Matrix value type must be move constructible");
+        // static_assert(!std::is_pointer_v<T>, "Matrix not support pointers.");
+
     private:
         std::unordered_map<IndexMatrix, T, otus::PairHash> cells;
         T defaultValue = t;
@@ -53,9 +57,9 @@ namespace otus
             return it;
         }
 
-        MatrixIterator<T, decltype(cells.end())> end() noexcept
+        MatrixIterator<T, decltype(cells.begin())> end() noexcept
         {
-            MatrixIterator<T, decltype(cells.end())> it(cells.end());
+            MatrixIterator<T, decltype(cells.begin())> it(cells.end());
             return it;
         }
     };
