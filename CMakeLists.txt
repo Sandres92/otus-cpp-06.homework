@@ -9,7 +9,7 @@ option(WITH_BOOST_TEST "Whether to build Boost test" ON)
 
 configure_file(version.h.in version.h)
 
-add_executable(matrix_cli main.cpp Matrix.h Matrix2.h)
+add_executable(matrix_cli main.cpp)
 
 add_library(matrix lib.cpp)
 
